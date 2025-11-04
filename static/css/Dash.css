@@ -1,0 +1,142 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background:url(../image/backemoji2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.header {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    
+}
+.share-section {
+    position: absolute;
+    top: 25px;
+    left: 40px;
+    display: flex;
+    align-items: center;
+    
+}
+.logo {
+    width: 100px;
+    height: auto;
+   
+}
+.logo:hover {
+    transform: translateX(-4px) scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.9));
+}
+/* Card container */
+.card {
+    width:500px;
+    background: #f6df94;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+
+
+}
+
+.card-section{
+    width: 900px;
+    text-align: center;
+    
+}
+/* Sections inside cards */
+.card-section {
+    margin-top: 30px;
+}
+
+/* Dashboard header */
+h1, h3 {
+    color: #050505;
+    margin-bottom: 15px;
+}
+
+/* Mood display */
+.mood {
+    font-size: 2rem;
+    margin-top: 10px;
+}
+
+/* Motivational quote */
+.quote {
+    font-style: italic;
+    background: #e8f0fe;
+    padding: 10px 15px;
+    border-left: 5px solid #3498db;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+/* Previous entries list */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid #070707;
+}
+
+/* Links */
+a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #080808;
+    background: #3498db;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+a:hover {
+    background: #2980b9;
+}
+
+
+#calendar {
+  
+    width: 400px;
+    margin: 20px auto;
+   
+    padding: 15px;
+    border-radius: 20px;
+    background:#f6e099(30, 131, 246, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}   
+
+
+#moodChart {
+     height: 350px !important;  
+  width:400px !important;
+    height: 350px;
+    margin: 20px auto;
+    display: block;
+    background:#f6df94(255, 255, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+
+
+
+
+
+

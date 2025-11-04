@@ -1,0 +1,215 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+   
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(../image/backemoji.jpg);
+}
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* 50% dark */
+  
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* ==== Logo + Text Container ==== */
+.share-section {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* space between logo, text, and navbar */
+}
+
+/* ==== Logo Image ==== */
+.logo {
+    width: 100px;
+    height: auto;
+     filter: drop-shadow(0 0 6px rgba(243, 244, 245, 0.6))
+            drop-shadow(0 0 12px rgba(244, 245, 245, 0.4));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+.logo:hover {
+    transform: translateX(-4px) scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(6, 6, 6, 0.9));
+}
+/* ==== Share Text ==== */
+.share-text {
+  color: #ff00b3;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px #040404;
+}
+
+/* ==== Navbar ==== */
+nav ul {
+  display: flex;
+  align-items: center;
+  gap:9rem;
+  margin-left: 50px; /* move navbar a bit right from logo */
+  list-style: none;
+  
+}
+
+nav li ul {
+  list-style: none;
+  
+}
+
+nav  ul a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+ 
+}
+
+/* ==== Hover Underline Effect ==== */
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #eed1ee, #00ffff);
+  left: 0;
+  bottom: -4px;
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: #428adc;
+}
+
+nav a:hover::after {
+  width: 100%;
+}                       
+
+.nav-btn {
+    background: linear-gradient(135deg, #2483bf 0%, #b3d6e2 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(155, 203, 251, 0.5);
+  transition: all 0.3s ease;
+  gap: 8rem;
+}
+
+/* Hover Effect */
+.nav-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #ff00ff, 0 0 30px #00ffff;
+}
+
+/* Optional: If you want to move it slightly right from links */
+.nav-btn-container {
+  margin-left: auto;
+}
+
+
+.form-wrapper {
+    position: relative;
+    z-index: 1001; /* must be > header z-index */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 80px; /* header height */
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 350px;
+    max-width: 90%;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+.form-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color:#0b0b0b;
+   
+}
+
+.form-container label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #f1f1f1;
+    
+}
+
+.form-container input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #0c0c0c;
+    font-size: 0.95rem;
+    
+}
+
+.form-container input::placeholder {
+    color: #ddd;
+}
+
+.form-container input:focus {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+     background: linear-gradient(135deg, #2483bf 0%, #b3d6e2 100%);
+    color: #080808;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background: linear-gradient(135deg, #2483bf 0%, #b3d6e2 );
+    transform: scale(1.03);
+}

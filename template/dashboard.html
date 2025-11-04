@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Mood Tracker</title>
+    
+    <!-- FullCalendar CSS -->
+<!-- <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet"> -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@4.0.0-alpha.3/dist/fullcalendar.min.css">
+
+
+<!-- FullCalendar JS -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@4.0.0-alpha.3/dist/fullcalendar.min.js"></script>
+
+
+
+ <link rel="stylesheet" href="{% static 'css/Dash.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+<body>
+        <!-- <header class="header">
+    <div class="share-section">
+     
+    <img src="{% static 'image/hugg.jpg' %}" class="logo">
+    <span class="share-text"></span>
+    </div>
+     </header> -->
+
+  <div class="card">
+    <h2>Welcome, {{ user.username }} 👋</h2>
+
+    {% if latest_entry %}
+      <p><b>Date:</b> {{ latest_entry.date|date:"D, d M Y" }}</p>
+      <div class="mood">{{ latest_entry.mood }}</div>
+      {% if latest_entry.notes %}
+        <p><b>Note:</b> {{ latest_entry.notes }}</p>
+      {% endif %}
+    {% else %}
+      <p>No mood entries yet. Add one below 👇</p>
+    {% endif %}
+
+    <div class="quote">"{{ quote }}"</div>
+
+    <!-- Optional form if you want to add mood directly from dashboard -->
+  
+      
+      
+    </form>
+
+    <hr>
+    <h3>Previous Entries:</h3>
+    <ul>
+      {% for entry in entries %}
+        <li>{{ entry.date|date:"d M Y " }} — {{ entry.mood }} {% if entry.notes %}({{ entry.notes }}){% endif %}</li>
+      {% empty %}
+        <li>No previous moods found.</li>
+      {% endfor %}
+    </ul>
+
+  </div>
+<div class="card-section">
+  <h1>Calendar</h1>
+  <div id="calendar" style="max-width: 900px; margin: 20px auto;"></div>
+</div>
+
+<div class="card-section">
+  <h1>This Month Mood Chart</h1>
+ <canvas id="moodChart" width="400" height="200"></canvas>
+</div>
+
+
+
+<a href="{% url 'journalapp:logout' %}">Logout</a>
+
+
+  
+<!-- <script src="{% static 'javascript/dashboard.js' %}"></script> -->
+
+
+
+<script>
+    console.log("Calendar Data:", window.calendarData);
+</script>
+
+
+<script>
+window.calendarData = JSON.parse('{{ calendar_json|escapejs }}' || '[]');
+window.chartLabels = JSON.parse('{{ chart_labels|escapejs }}' || '[]');
+window.chartValues = JSON.parse('{{ chart_values|escapejs }}' || '[]');
+
+console.log("Calendar Data:", window.calendarData);
+console.log("Chart Labels:", window.chartLabels);
+console.log("Chart Values:", window.chartValues);
+</script>
+
+
+
+
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+      console.log("Calendar Data:", window.calendarData);
+
+      const calendarEl = document.getElementById("calendar");
+      if (calendarEl) {
+          const calendar = new FullCalendar.Calendar(calendarEl, {
+              initialView: "dayGridMonth",
+              height: "auto",
+              events: window.calendarData,
+              eventDisplay: "auto",
+              eventContent: function(arg) {
+                  return { html: `<span style="font-size:25px;">${arg.event.title}</span>` };
+              },
+          });
+          calendar.render();
+      }
+  });
+  </script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const ctx = document.getElementById("moodChart");
+    if (ctx && window.chartLabels && window.chartValues) {
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: window.chartLabels,
+                datasets: [{
+                    label: "Mood Trend (This Month)",
+                    data: window.chartValues,
+                    fill: true,
+                    borderColor: "rgba(75,192,192,1)",
+                    backgroundColor: "rgba(75,192,192,0.2)",
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: "#3498db",
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        suggestedMin: 0,
+                        suggestedMax: 5,
+                        ticks: {
+                            stepSize: 1,
+                            callback: function(value) {
+                                const moods = {1:"😢",2:"😡",3:"😐",4:"😍",5:"😊"};
+                                return moods[value] || value;
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const moods = {1:"😢",2:"😡",3:"😐",4:"😍",5:"😊"};
+                                return "Mood: " + (moods[context.raw] || context.raw);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+

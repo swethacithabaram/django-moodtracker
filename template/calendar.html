@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+ <h2>Mood Calendar - {{ today|date:"F Y" }}</h2>
+
+<div class="calendar">
+  {% for day in month_days %}
+    {% with day_str=day|stringformat:"Y-m-d" %}
+      {% if calendar_data|dict_get:day_str %}
+        {% with day_data=calendar_data|dict_get:day_str %}
+          <div class="day mood-{{ day_data.mood|lower }}">
+            {{ day|date:"d" }}<br>
+            {{ day_data.mood }}
+          </div>
+        {% endwith %}
+      {% else %}
+        <div class="day empty">{{ day|date:"d" }}</div>
+      {% endif %}
+    {% endwith %}
+  {% endfor %}
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="{% static 'css/addentry.css' %}">
+</head>
+<body>
+   <header class="header">
+    <div class="share-section">
+     
+    <img src="{% static 'image/hugg.jpg' %}" class="logo">
+    <span class="share-text"></span>
+    </div>
+     </header>
+
+<div class="container">
+
+<h2 class="title">How are you feeling today, {{ user.username }}?</h2>
+
+
+<form action="{% url 'journalapp:today_entry' %}" method="POST">
+  {% csrf_token %}
+
+  <div class="right">
+    <div class="select">
+      <label class="form-label" for="mood">Select your mood</label>
+  <select name="mood" required>
+    <option value="">Select your mood</option>
+    <option value="😊">😊 Happy</option>
+    <option value="😢">😢 Sad</option>
+    <option value="😡">😡 Angry</option>
+    <option value="😴">😴 Tired</option>
+    <option value="😐">😐 Neutral</option>
+    <option value="🤩">🤩 Excited</option>
+    <option value="😇">😇 Grateful</option>
+  </select>
+  <br><br>
+</div>
+    
+</form>
+
+     <div class="left">
+        <label class="form-label">Something You Want to Share</label>
+        <textarea class="form-control" rows="5" placeholder="Write here..."></textarea>
+        
+      </div>
+
+ <button class="btn-success">Submit</button>
+
+     
+</div>
+  
+ 
+
+
+
+
+</body>
+</html>
+
+
+
